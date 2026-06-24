@@ -1,0 +1,309 @@
+@baseUrl = http://localhost:8000/api/v1
+
+### ============================================
+### PRODUCTS (Продукты)
+### ============================================
+
+### Получить все продукты
+GET {{baseUrl}}/products/
+Content-Type: application/json
+
+### Создать продукт
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "title": "Помидоры",
+  "description": "Свежие красные помидоры"
+}
+
+### Создать продукт без описания
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "title": "Огурцы"
+}
+
+### Создать еще продукты
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "title": "Картофель",
+  "description": "Молодой картофель из фермерского хозяйства"
+}
+
+### Создать продукт
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "title": "Морковь",
+  "description": "Сладкая морковь"
+}
+
+### Получить продукт по ID
+GET {{baseUrl}}/products/1/
+Content-Type: application/json
+
+### Обновить продукт
+PUT {{baseUrl}}/products/1/
+Content-Type: application/json
+
+{
+  "title": "Помидоры черри",
+  "description": "Маленькие сладкие помидоры"
+}
+
+### Частично обновить продукт
+PATCH {{baseUrl}}/products/1/
+Content-Type: application/json
+
+{
+  "description": "Красные спелые помидоры"
+}
+
+### Удалить продукт
+DELETE {{baseUrl}}/products/1/
+
+### Поиск продуктов по названию
+GET {{baseUrl}}/products/?search=помид
+Content-Type: application/json
+
+### Поиск продуктов по описанию
+GET {{baseUrl}}/products/?search=свежие
+Content-Type: application/json
+
+### Пагинация - страница 1
+GET {{baseUrl}}/products/?page=1
+Content-Type: application/json
+
+### Пагинация - страница 2
+GET {{baseUrl}}/products/?page=2
+Content-Type: application/json
+
+
+### ============================================
+### STOCKS (Склады)
+### ============================================
+
+### Получить все склады
+GET {{baseUrl}}/stocks/
+Content-Type: application/json
+
+### Создать склад с продуктами
+POST {{baseUrl}}/stocks/
+Content-Type: application/json
+
+{
+  "address": "г. Москва, ул. Складская, д. 1",
+  "positions": [
+    {
+      "product": 1,
+      "quantity": 100,
+      "price": 150.00
+    },
+    {
+      "product": 2,
+      "quantity": 250,
+      "price": 80.50
+    }
+  ]
+}
+
+### Создать второй склад
+POST {{baseUrl}}/stocks/
+Content-Type: application/json
+
+{
+  "address": "г. Санкт-Петербург, пр. Невский, д. 100",
+  "positions": [
+    {
+      "product": 1,
+      "quantity": 50,
+      "price": 180.00
+    },
+    {
+      "product": 3,
+      "quantity": 300,
+      "price": 45.00
+    }
+  ]
+}
+
+### Создать третий склад
+POST {{baseUrl}}/stocks/
+Content-Type: application/json
+
+{
+  "address": "г. Новосибирск, ул. Ленина, д. 50",
+  "positions": [
+    {
+      "product": 2,
+      "quantity": 150,
+      "price": 75.00
+    },
+    {
+      "product": 4,
+      "quantity": 200,
+      "price": 60.00
+    }
+  ]
+}
+
+### Получить склад по ID
+GET {{baseUrl}}/stocks/1/
+Content-Type: application/json
+
+### Обновить склад (добавить/изменить продукты)
+PUT {{baseUrl}}/stocks/1/
+Content-Type: application/json
+
+{
+  "address": "г. Москва, ул. Складская, д. 1, корп. 2",
+  "positions": [
+    {
+      "product": 1,
+      "quantity": 150,
+      "price": 140.00
+    },
+    {
+      "product": 2,
+      "quantity": 300,
+      "price": 85.00
+    },
+    {
+      "product": 3,
+      "quantity": 100,
+      "price": 50.00
+    }
+  ]
+}
+
+### Частично обновить склад
+PATCH {{baseUrl}}/stocks/1/
+Content-Type: application/json
+
+{
+  "address": "г. Москва, ул. Новая Складская, д. 1"
+}
+
+### Удалить склад
+DELETE {{baseUrl}}/stocks/3/
+
+### Поиск складов по адресу
+GET {{baseUrl}}/stocks/?search=Москва
+Content-Type: application/json
+
+
+### ============================================
+### ФИЛЬТРАЦИЯ СКЛАДОВ ПО ПРОДУКТАМ
+### ============================================
+
+### Поиск складов, где есть продукт с ID=1
+GET {{baseUrl}}/stocks/?products=1
+Content-Type: application/json
+
+### Поиск складов, где есть продукт с ID=2
+GET {{baseUrl}}/stocks/?products=2
+Content-Type: application/json
+
+### ДОПОЛНИТЕЛЬНОЕ ЗАДАНИЕ: Поиск складов по названию продукта
+GET {{baseUrl}}/stocks/?products=помид
+Content-Type: application/json
+
+### ДОПОЛНИТЕЛЬНОЕ ЗАДАНИЕ: Поиск складов по части названия
+GET {{baseUrl}}/stocks/?products=карто
+Content-Type: application/json
+
+### ДОПОЛНИТЕЛЬНОЕ ЗАДАНИЕ: Поиск складов по описанию продукта
+GET {{baseUrl}}/stocks/?products=свежие
+Content-Type: application/json
+
+### ДОПОЛНИТЕЛЬНОЕ ЗАДАНИЕ: Поиск складов по части описания
+GET {{baseUrl}}/stocks/?products=сладк
+Content-Type: application/json
+
+
+### ============================================
+### КОМБИНИРОВАННЫЕ ЗАПРОСЫ
+### ============================================
+
+### Поиск продуктов с пагинацией
+GET {{baseUrl}}/products/?search=о&page=1
+Content-Type: application/json
+
+### Поиск складов по адресу с пагинацией
+GET {{baseUrl}}/stocks/?search=Москва&page=1
+Content-Type: application/json
+
+### Пагинация с изменением размера страницы
+GET {{baseUrl}}/products/?page_size=5&page=1
+Content-Type: application/json
+
+
+### ============================================
+### ПОЛНЫЙ СЦЕНАРИЙ ИСПОЛЬЗОВАНИЯ
+### ============================================
+
+### 1. Создать несколько продуктов
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "title": "Яблоки",
+  "description": "Зеленые яблоки Гренни Смит"
+}
+
+###
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "title": "Бананы",
+  "description": "Спелые желтые бананы"
+}
+
+### 2. Создать склад с этими продуктами
+POST {{baseUrl}}/stocks/
+Content-Type: application/json
+
+{
+  "address": "г. Екатеринбург, ул. Фруктовая, д. 10",
+  "positions": [
+    {
+      "product": 5,
+      "quantity": 500,
+      "price": 120.00
+    },
+    {
+      "product": 6,
+      "quantity": 300,
+      "price": 95.00
+    }
+  ]
+}
+
+### 3. Найти все склады, где есть яблоки
+GET {{baseUrl}}/stocks/?products=яблок
+Content-Type: application/json
+
+### 4. Обновить количество товара на складе
+PATCH {{baseUrl}}/stocks/4/
+Content-Type: application/json
+
+{
+  "positions": [
+    {
+      "product": 5,
+      "quantity": 700,
+      "price": 115.00
+    },
+    {
+      "product": 6,
+      "quantity": 300,
+      "price": 95.00
+    }
+  ]
+}
